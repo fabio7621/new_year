@@ -21,6 +21,8 @@ button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:t
 button{border:0;background:transparent;padding:0}
 a{text-decoration:none}
 button:focus-visible,a:focus-visible{outline:3px solid #126554}
+#result button:focus-visible,#try-scan:focus-visible{outline:3px solid #944210}
+#try-scan:focus-visible{outline-color:#ffde8f}
 button:active{transform:scale(.97)}
 ::selection{background:#f7d494}
 .icon{width:1.32em;height:1.32em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -285,11 +287,11 @@ button.link{margin:12px auto 0}
 /* Keep the photograph behind the collectibles, with the gesture area in front. */
 #scanner[data-mode=collecting] .scan-header{position:relative;z-index:6;pointer-events:none}
 #scanner[data-mode=collecting] .scan-header button{pointer-events:auto}
-#scanner[data-mode=collecting] #still{max-width:36%;max-height:19%;top:29.5%;transform:translateY(-50%) rotate(-6deg);animation:recede .4s var(--ease)}
+#scanner[data-mode=collecting] #still{max-width:36%;max-height:19%;top:26%;transform:translateY(-50%) rotate(-6deg);animation:recede .4s var(--ease)}
 @keyframes recede{from{transform:translateY(0) scale(1.8)}}
 #gather,#playfield,#reward{position:absolute;inset:0}
 #scanner[data-source=still][data-mode=collecting] .camera-scene{
-  background:repeating-conic-gradient(from 6deg at 50% 31%,#ffc0480d 0 9deg,transparent 9deg 18deg),
+  background:repeating-conic-gradient(from 6deg at 50% 26%,#ffc0480d 0 9deg,transparent 9deg 18deg),
   radial-gradient(ellipse at 50% 35%,#bc4923,#871d11 62%,#601309)
 }
 #scanner[data-source=still] #gather{background:linear-gradient(#360e0575,transparent 22%,#66150c40 60%,#2809047a)}
@@ -298,19 +300,15 @@ button.link{margin:12px auto 0}
 #gather{background:linear-gradient(180deg,#260d0666 0%,#40190850 31%,#4210069e 62%,#271006db);touch-action:none;user-select:none;-webkit-user-select:none}
 #playfield{overflow:hidden;touch-action:none;outline:none;cursor:grab;z-index:2}
 #playfield:active{cursor:grabbing}
-#meter,.swipe-tip{position:absolute;inline-size:100%;pointer-events:none;text-shadow:0 2px 5px #231307cc}
-#meter{top:max(11%,calc(55px + env(safe-area-inset-top)));display:flex;flex-direction:column;align-items:center;gap:9px}
-.tally{display:flex;align-items:baseline;gap:7px;font:700 20px/1 var(--ming);letter-spacing:.05em}
-.tally b{color:#ffdb83;font:700 30px/1 Georgia;margin-left:5px}
-.pips{display:flex;gap:6px}
-.pips i{width:13px;height:5px;border-radius:4px;background:#eed6b080;box-shadow:0 1px 3px #34150544}
-.pips .lit{background:#ffdb6e;box-shadow:0 0 8px #fece2a}
-.swipe-tip{bottom:max(5.2%,calc(14px + env(safe-area-inset-bottom)));display:grid;justify-items:center;gap:10px;color:#ffebae;font-weight:600;font-size:clamp(16px,4.6vw,20px);letter-spacing:.06em}
+#playfield canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#playfield .pickup:only-of-type:before{background:radial-gradient(closest-side,#ffeb74e6,#ffbb3850 60%,transparent);animation-duration:.72s}
+.swipe-tip{position:absolute;inline-size:100%;pointer-events:none;text-shadow:0 2px 5px #231307cc}
+.swipe-tip{z-index:3;bottom:max(4.4%,calc(12px + env(safe-area-inset-bottom)));display:grid;justify-items:center;gap:10px;color:#ffebae;font-weight:600;font-size:clamp(15px,4.3vw,20px);letter-spacing:.035em;padding-inline:10px;text-wrap:balance}
 .swipe-tip svg{width:102px;height:45px;overflow:visible}
 .swipe-tip .finger{animation:sweepCue 1.7s ease-in-out infinite alternate}
 @keyframes sweepCue{0%,14%{transform:translate(25px,18px) rotate(-15deg)}50%{transform:translate(48px,12px)}86%,100%{transform:translate(67px,18px) rotate(15deg)}}
 .pickup,.taken{
-  --size:clamp(44px,min(15vw,8.6dvh),82px);
+  --size:clamp(44px,min(16.4vw,9.3dvh),88px);
   position:absolute;width:var(--size);height:var(--size);margin:calc(-.5 * var(--size));
   pointer-events:none;isolation:isolate;
 }
@@ -318,9 +316,8 @@ button.link{margin:12px auto 0}
   filter:drop-shadow(1px 0 0 #ffe8a9) drop-shadow(-1px 0 0 #ffe8a9) drop-shadow(0 1px 0 #fff1c4) drop-shadow(0 -1px 0 #fff1c4) drop-shadow(0 4px 4px #39130488)}
 .pickup img{animation:bob 1.35s ease-in-out var(--phase) infinite alternate}
 .pickup:before{content:"";position:absolute;inset:-48%;background:radial-gradient(closest-side,#ffd85da6,transparent);z-index:-1;animation:twinkle 1.55s var(--phase) ease-in-out infinite alternate}
-.pickup:after,.pickup-light{content:"";position:absolute;width:18px;height:21px;background:#ffe399;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 37%)}
+.pickup:after{content:"";position:absolute;width:18px;height:21px;background:#ffe399;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 37%)}
 .pickup:after{top:-13%;right:-14%;animation:twinkle .98s ease-in-out var(--phase) infinite alternate}
-.pickup-light{margin:-10px 0 0 -9px;pointer-events:none}
 @keyframes bob{from{transform:translateY(-12%) rotate(calc(var(--lean) - 8deg))}to{transform:translateY(9%) rotate(calc(var(--lean) + 8deg))}}
 @keyframes twinkle{from{opacity:.4;transform:scale(.58)}to{opacity:1;transform:scale(1.05)}}
 
@@ -366,18 +363,14 @@ button.link{margin:12px auto 0}
   #reward{gap:14px;padding-block:12px}
   .reward-footer{height:56px}
   .reward-title h3{font-size:25px}
-  #meter{top:max(10%,55px)}
-  #scanner[data-mode=collecting] #still{max-height:16%;top:31%}
-  .pips{gap:4px}
-  .tally{font-size:17px}
-  .tally b{font-size:23px}
+  #scanner[data-mode=collecting] #still{max-height:16%;top:26%}
   .swipe-tip{gap:5px;bottom:3%}
   .swipe-tip svg{height:37px}
 }
 @media (max-height:530px) and (orientation:landscape){
   #gather{background:linear-gradient(90deg,#35120770,#4a170caf)}
   #playfield{inset:0 40% 0 0;transform:translateY(-12%)}
-  #meter,.swipe-tip{width:40%;right:1%;top:26%}
+  .swipe-tip{width:40%;right:1%}
   #scanner[data-mode=collecting] #still{top:48%;max-height:62%;max-width:75%;opacity:.36}
   .swipe-tip{top:52%;bottom:auto;font-size:15px;gap:4px}
   #reward{display:grid;grid-template-columns:60% 39%;gap:8px;align-content:center;justify-items:center}

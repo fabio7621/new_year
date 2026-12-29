@@ -1,6 +1,13 @@
 'use strict';
 
 const scanner = $('scanner');
+// A delayed focus() after tapping can produce a persistent focus ring in Safari.
+// Move focus to the next action only for keyboard-driven rounds.
+let keyboardNavigation = false;
+document.addEventListener('keydown', e => {
+  if (['Tab', 'Enter', ' '].includes(e.key)) keyboardNavigation = true;
+}, true);
+document.addEventListener('pointerdown', () => { keyboardNavigation = false; }, true);
 const video = $('camera');
 const still = $('still');
 const stamper = new Image();
@@ -265,7 +272,7 @@ function showReward(duplicate) {
       return;
     }
     showMode('result');
-    $('again').focus({preventScroll:true});
+    if (keyboardNavigation) $('again').focus({preventScroll:true});
   }
 
   if (duplicate) return done();
@@ -341,7 +348,7 @@ async function showSample() {
     if (!isCurrent(token)) return;
     placeStill(targets[trial.size], 520, 88);
     showMode('practice');
-    $('try-scan').focus({preventScroll:true});
+    if (keyboardNavigation) $('try-scan').focus({preventScroll:true});
   } catch {
     trial = null;
     if (isCurrent(token)) setUnavailable('圖卡載入失敗', '請重新整理頁面再試一次。');
